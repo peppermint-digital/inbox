@@ -422,11 +422,8 @@ Der Filter wirkt **drüben**: Die Liste geht als `types` an
 schränken Quellen mit `NachTypenFilterbar` Zeilen UND Bestand ein. Ein Filter nur
 hier ließe die Zahl stehen. Ein System auf älterem Stand ignoriert `types`.
 
-## Freigabe im Komm-Layer nicht vergessen
+## Was die Nabe dafür braucht
 
-Eine Fähigkeit ohne Eintrag in `comm_layer.gateway_grants.<slug>` ist nicht
-freigeschaltet, und „nicht erlaubt" sieht in der Ansicht aus wie „nichts da".
-Für den Verbund braucht jedes Produkt neben `inbox.entries` jetzt auch
-`inbox.read` und — für den Mülleimer an fremden Zeilen — `inbox.delete`.
-Die Nabe (AI Brain) wird direkt gerufen; sie muss `DeleteInboxEntriesTool`
-in ihrem MCP-Server registrieren.
+Gefragt wird nur die Nabe (AI Brain), direkt über `AiBrain::call()`; andere
+Produkte fragt das Paket seit dem 11.12.2026 nicht mehr über sie ab (pm #11321).
+Die Nabe muss `DeleteInboxEntriesTool` in ihrem MCP-Server registrieren.
